@@ -40,6 +40,22 @@ bool convert(const cv::Mat& image, const geo::DepthCamera& cam_model, sensor_msg
  */
 bool convert(const rgbd_msgs::RGBDConstPtr& msg, rgbd::Image*& image);
 
+/**
+ * @brief Convert a colour and a depth image message, taken together, to an Image: the colour image as BGR8, the depth
+ * in metres (16UC1 millimetres become 32FC1 metres; other depth encodings are kept as they are), the camera model, and
+ * the colour image's frame and time.
+ *
+ * Example: an rgb8 image and a 16UC1 depth image of 1500 everywhere -> a BGR8 image and a 32FC1 depth image of 1.5
+ *
+ * @param rgb_image_msg colour image
+ * @param depth_image_msg depth image, registered to the colour image
+ * @param cam_model camera model of the images
+ * @param image Image to fill; left as it was when an image cannot be converted
+ * @return success; false when an image cannot be converted (logged)
+ */
+bool convert(const sensor_msgs::Image& rgb_image_msg, const sensor_msgs::Image& depth_image_msg,
+             const image_geometry::PinholeCameraModel& cam_model, rgbd::Image& image);
+
 }
 
 #endif // RGBD_ROS_CONVERSIONS_H_

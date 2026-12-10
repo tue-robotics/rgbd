@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<launch>
+    <test test-name="client_ros_base_gtest" pkg="rgbd" type="client_ros_base_gtest" />
+</launch>

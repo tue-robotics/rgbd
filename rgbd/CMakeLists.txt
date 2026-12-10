@@ -231,6 +231,12 @@ if (CATKIN_ENABLE_TESTING)
   add_dependencies(tests connection_${PROJECT_NAME}_gtest)
   add_rostest(test/connection_${PROJECT_NAME}.test)
 
+  # A NodeHandle needs a ROS master: a rostest, as the other client tests
+  add_executable(client_ros_base_gtest EXCLUDE_FROM_ALL test/client_ros_base_gtest.cpp)
+  target_link_libraries(client_ros_base_gtest ${PROJECT_NAME} ${GTEST_LIBRARIES} ${OpenCV_LIBRARIES} ${catkin_LIBRARIES})
+  add_dependencies(tests client_ros_base_gtest)
+  add_rostest(test/client_ros_base.test)
+
   add_executable(connection_ros_gtest EXCLUDE_FROM_ALL test/connection_ros_gtest.cpp)
   target_link_libraries(connection_ros_gtest $<TARGET_OBJECTS:test_utils> ${PROJECT_NAME} ${GTEST_LIBRARIES} ${catkin_LIBRARIES})
   add_dependencies(tests connection_ros_gtest)

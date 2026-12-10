@@ -16,6 +16,7 @@
 #include <ros/console.h>
 
 #include <sensor_msgs/distortion_models.h>
+#include <sensor_msgs/image_encodings.h>
 
 #include <tue/serialization/conversions.h>
 
@@ -192,6 +193,50 @@ bool convert(const rgbd_msgs::RGBDConstPtr& msg, rgbd::Image*& image)
         ROS_ERROR_STREAM_NAMED("conversions", "convert: version '" << msg->version << "' not supported");
         return false;
     }
+}
+
+// ----------------------------------------------------------------------------------------
+
+bool convert(const sensor_msgs::Image& rgb_image_msg, const sensor_msgs::Image& depth_image_msg,
+             const image_geometry::PinholeCameraModel& cam_model, rgbd::Image& image)
+{
+    cv_bridge::CvImagePtr rgb_img_ptr, depth_img_ptr;
+    try
+    {
+        rgb_img_ptr = cv_bridge::toCvCopy(rgb_image_msg, sensor_msgs::image_encodings::BGR8);
+    }
+    catch (cv_bridge::Exception& e)
+    {
+        ROS_ERROR_NAMED("conversions", "rgbd::convert: Could not deserialize rgb image: %s", e.what());
+        return false;
+    }
+
+    try
+    {
+        // cv_bridge doesn't support changing the encoding of depth images, so the depth is converted here
+        depth_img_ptr = cv_bridge::toCvCopy(depth_image_msg, depth_image_msg.encoding);
+        if (depth_image_msg.encoding == sensor_msgs::image_encodings::TYPE_16UC1)
+        {
+            // depths are 16-bit unsigned ints, in mm. Convert to 32-bit float (meters)
+            cv::Mat depth_image(depth_img_ptr->image.rows, depth_img_ptr->image.cols, CV_32FC1);
+            for (int y = 0; y < depth_image.rows; ++y)
+                for (int x = 0; x < depth_image.cols; ++x)
+                    depth_image.at<float>(y, x) = static_cast<float>(depth_img_ptr->image.at<unsigned short>(y, x)) / 1000;
+            depth_img_ptr->image = depth_image;
+        }
+    }
+    catch (cv_bridge::Exception& e)
+    {
+        ROS_ERROR_NAMED("conversions", "rgbd::convert: Could not deserialize depth image: %s", e.what());
+        return false;
+    }
+
+    image.setRGBImage(rgb_img_ptr->image);
+    image.setDepthImage(depth_img_ptr->image);
+    image.setCameraModel(cam_model);
+    image.setFrameId(rgb_image_msg.header.frame_id);
+    image.setTimestamp(rgb_image_msg.header.stamp.toSec());
+    return true;
 }
 
 }

@@ -1,14 +1,15 @@
 #include "rgbd/client_ros.h"
 #include "rgbd/image.h"
+#include "rgbd/ros/conversions.h"
 
 // ROS message serialization
-#include <cv_bridge/cv_bridge.h>
 #include <message_filters/synchronizer.h>
 #include <message_filters/subscriber.h>
 #include <message_filters/sync_policies/approximate_time.h>
 #include <sensor_msgs/Image.h>
-#include <sensor_msgs/image_encodings.h>
 #include <image_geometry/pinhole_camera_model.h>
+
+#include <memory>
 
 namespace rgbd {
 
@@ -75,56 +76,19 @@ bool ClientROSBase::imageCallback(const sensor_msgs::ImageConstPtr& rgb_image_ms
         ROS_ERROR_DELAYED_THROTTLE_NAMED(1, "ClientROS", "ClientROSBase: cam_model not yet initialized");
         return false;
     }
-    cv_bridge::CvImagePtr rgb_img_ptr, depth_img_ptr;
-
-    // Convert RGB image
-    try
+    // A new Image only when the conversion succeeds: image_ptr_ stays as it was otherwise
+    std::unique_ptr<Image> fresh;
+    Image* image = image_ptr_;
+    if (!image)
     {
-        rgb_img_ptr = cv_bridge::toCvCopy(rgb_image_msg, sensor_msgs::image_encodings::BGR8);
+        fresh.reset(new Image());
+        image = fresh.get();
     }
-    catch (cv_bridge::Exception& e)
-    {
-        ROS_ERROR_NAMED("ClientROS", "ClientROSBase: Could not deserialize rgb image: %s", e.what());
+    if (!convert(*rgb_image_msg, *depth_image_msg, cam_model_, *image))
         return false;
-    }
-
-    // Convert depth image
-    try
-    {
-        // cv_bridge doesn't support changing the encoding of depth images, so just creating ImagePtr
-        depth_img_ptr = cv_bridge::toCvCopy(depth_image_msg, depth_image_msg->encoding);
-
-        if (depth_image_msg->encoding == sensor_msgs::image_encodings::TYPE_16UC1)
-        {
-            // depths are 16-bit unsigned ints, in mm. Convert to 32-bit float (meters)
-            cv::Mat depth_image(depth_img_ptr->image.rows, depth_img_ptr->image.cols, CV_32FC1);
-            for(int x = 0; x < depth_image.cols; ++x)
-            {
-                for(int y = 0; y < depth_image.rows; ++y)
-                {
-                    depth_image.at<float>(y, x) = static_cast<float>(depth_img_ptr->image.at<unsigned short>(y, x)) / 1000; // (mm to m)
-                }
-            }
-
-            depth_img_ptr->image = depth_image;
-        }
-
-    }
-    catch (cv_bridge::Exception& e)
-    {
-        ROS_ERROR_NAMED("ClientROS", "ClientROSBase: Could not deserialize depth image: %s", e.what());
-        return false;
-    }
-
-    if (!image_ptr_)
+    if (fresh)
         // in this case, the pointer will always be wrapped in a shared ptr, so no mem leaks (see nextImage() )
-        image_ptr_ = new Image();
-
-    image_ptr_->setRGBImage(rgb_img_ptr->image);
-    image_ptr_->setDepthImage(depth_img_ptr->image);
-    image_ptr_->setCameraModel(cam_model_);
-    image_ptr_->setFrameId(rgb_image_msg->header.frame_id);
-    image_ptr_->setTimestamp(rgb_image_msg->header.stamp.toSec());
+        image_ptr_ = fresh.release();
     new_image_ = true;
 
     return true;
