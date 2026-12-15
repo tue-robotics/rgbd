@@ -67,6 +67,7 @@ protected:
     std::mutex image_mutex_;
 
     // Service thread
+    rclcpp::CallbackGroup::SharedPtr cb_group_;
     std::unique_ptr<rclcpp::executors::SingleThreadedExecutor> executor_;
     std::thread service_thread_;
     bool stop_service_thread_{false};
