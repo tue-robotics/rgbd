@@ -1,5 +1,5 @@
-#include "rgbd/serialization.h"
-#include "rgbd/image.h"
+#include "rgbd/serialization.hpp"
+#include "rgbd/image.hpp"
 
 #include <cmath>
 #include <cstdint>
@@ -10,8 +10,8 @@
 #include <rclcpp/logging.hpp>
 
 #include <sensor_msgs/msg/detail/camera_info__struct.hpp>
-#include <tue/serialization/input_archive.h>
-#include <tue/serialization/output_archive.h>
+#include <tue/serialization/input_archive.hpp>
+#include <tue/serialization/output_archive.hpp>
 
 #include <opencv2/imgcodecs.hpp>
 #include <vector>

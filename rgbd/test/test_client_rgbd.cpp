@@ -1,5 +1,5 @@
-#include "rgbd/client_rgbd.h"
-#include "test_client_templ.h"
+#include "rgbd/client_rgbd.hpp"
+#include "test_client_templ.hpp"
 
 int main(int argc, char** argv)
 {

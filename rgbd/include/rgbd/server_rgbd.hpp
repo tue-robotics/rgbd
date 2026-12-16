@@ -1,12 +1,12 @@
-#ifndef RGBD_SERVER_RGBD_H_
-#define RGBD_SERVER_RGBD_H_
+#ifndef RGBD_SERVER_RGBD_HPP_
+#define RGBD_SERVER_RGBD_HPP_
 
 #include <rclcpp/rclcpp.hpp>
 
 #include <rgbd_interfaces/msg/rgbd.hpp>
 #include <rgbd_interfaces/srv/get_rgbd.hpp>
 
-#include "rgbd/image.h"
+#include "rgbd/image.hpp"
 
 #include <mutex>
 #include <thread>
@@ -87,4 +87,4 @@ protected:
 
 } // namespace rgbd
 
-#endif // RGBD_SERVER_RGBD_H_
+#endif // RGBD_SERVER_RGBD_HPP_

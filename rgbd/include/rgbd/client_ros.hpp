@@ -2,8 +2,8 @@
  * This client converts rgb/depth/camera_info into RGBD::Image
  */
 
-#ifndef RGBD_CLIENT_ROS_H_
-#define RGBD_CLIENT_ROS_H_
+#ifndef RGBD_CLIENT_ROS_HPP_
+#define RGBD_CLIENT_ROS_HPP_
 
 #include <rclcpp/rclcpp.hpp>
 
@@ -31,7 +31,7 @@
 #include <sensor_msgs/msg/camera_info.hpp>
 #include <sensor_msgs/msg/image.hpp>
 
-#include "rgbd/types.h"
+#include "rgbd/types.hpp"
 
 #include <memory>
 
@@ -134,4 +134,4 @@ private:
 
 } // namespace rgbd
 
-#endif // RGBD_CLIENT_ROS_H_
+#endif // RGBD_CLIENT_ROS_HPP_

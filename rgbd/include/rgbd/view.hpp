@@ -1,10 +1,10 @@
-#ifndef RGBD_VIEW_H_
-#define RGBD_VIEW_H_
+#ifndef RGBD_VIEW_HPP_
+#define RGBD_VIEW_HPP_
 
-#include <rgbd/image.h>
+#include <rgbd/image.hpp>
 
-#include <geolib/datatypes.h>
-#include <geolib/sensors/DepthCamera.h>
+#include <geolib/datatypes.hpp>
+#include <geolib/sensors/DepthCamera.hpp>
 
 namespace rgbd
 {
@@ -80,4 +80,4 @@ protected:
 
 } // namespace rgbd
 
-#endif // RGBD_VIEW_H_
+#endif // RGBD_VIEW_HPP_

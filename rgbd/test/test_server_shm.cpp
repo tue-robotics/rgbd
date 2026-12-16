@@ -1,5 +1,5 @@
-#include "rgbd/server_shm.h"
-#include "test_server_templ.h"
+#include "rgbd/server_shm.hpp"
+#include "test_server_templ.hpp"
 
 int main(int argc, char** argv)
 {

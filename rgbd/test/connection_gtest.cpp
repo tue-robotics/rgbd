@@ -2,8 +2,8 @@
 
 #include <gtest/gtest.h>
 
-#include <rgbd/client.h>
-#include <rgbd/image.h>
+#include <rgbd/client.hpp>
+#include <rgbd/image.hpp>
 
 #include <ros/duration.h>
 #include <ros/init.h>

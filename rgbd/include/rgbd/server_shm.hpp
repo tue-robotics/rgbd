@@ -1,13 +1,13 @@
-#ifndef RGBD_SERVER_SHM_H_
-#define RGBD_SERVER_SHM_H_
+#ifndef RGBD_SERVER_SHM_HPP_
+#define RGBD_SERVER_SHM_HPP_
 
 #include <boost/interprocess/mapped_region.hpp>
 #include <boost/interprocess/shared_memory_object.hpp>
 
 #include <rclcpp/rclcpp.hpp>
 
-#include "rgbd/image_header.h"
-#include "rgbd/types.h"
+#include "rgbd/image_header.hpp"
+#include "rgbd/types.hpp"
 
 #include <memory>
 #include <thread>
@@ -85,4 +85,4 @@ void pubHostnameThreadFunc(const rclcpp::Node::SharedPtr& node,
 
 } // namespace rgbd
 
-#endif // RGBD_SERVER_SHM_H_
+#endif // RGBD_SERVER_SHM_HPP_

@@ -1,9 +1,9 @@
-#ifndef TEST_CLIENT_TEMPL_H_
-#define TEST_CLIENT_TEMPL_H_
+#ifndef TEST_CLIENT_TEMPL_HPP_
+#define TEST_CLIENT_TEMPL_HPP_
 
 #include <opencv2/highgui/highgui.hpp>
 
-#include "rgbd/image.h"
+#include "rgbd/image.hpp"
 
 #include <iomanip>
 #include <memory>
@@ -99,4 +99,4 @@ template <class T> int main_templ(int argc, char** argv)
     return 0;
 }
 
-#endif // TEST_CLIENT_TEMPL_H_
+#endif // TEST_CLIENT_TEMPL_HPP_

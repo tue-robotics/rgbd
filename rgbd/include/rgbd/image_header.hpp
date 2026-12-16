@@ -1,5 +1,5 @@
-#ifndef RGBD_IMAGE_HEADER_H_
-#define RGBD_IMAGE_HEADER_H_
+#ifndef RGBD_IMAGE_HEADER_HPP_
+#define RGBD_IMAGE_HEADER_HPP_
 
 #include <stdint.h>
 
@@ -45,4 +45,4 @@ struct BufferHeader
 
 } // end namespace rgbd
 
-#endif // RGBD_IMAGE_HEADER_H_
+#endif // RGBD_IMAGE_HEADER_HPP_

@@ -1,4 +1,4 @@
-#include "rgbd/image.h"
+#include "rgbd/image.hpp"
 
 #include <cstdlib>
 #include <iomanip>

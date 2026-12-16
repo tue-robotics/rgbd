@@ -14,7 +14,7 @@ find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 
 # to show header files in Qt Creator
-file(GLOB_RECURSE HEADER_FILES include/*.h)
+file(GLOB_RECURSE HEADER_FILES include/*.hpp)
 
 add_library(${PROJECT_NAME}
   ${HEADER_FILES}

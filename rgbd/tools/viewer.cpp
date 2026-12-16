@@ -6,9 +6,9 @@
 #include <rclcpp/node.hpp>
 #include <rclcpp/rate.hpp>
 
-#include "rgbd/client.h"
-#include "rgbd/image.h"
-#include "rgbd/view.h"
+#include "rgbd/client.hpp"
+#include "rgbd/image.hpp"
+#include "rgbd/view.hpp"
 
 #include <memory>
 #include <rclcpp/utilities.hpp>

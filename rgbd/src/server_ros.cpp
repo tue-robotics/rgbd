@@ -1,7 +1,7 @@
-#include "rgbd/server_ros.h"
+#include "rgbd/server_ros.hpp"
 
 #include <cstdint>
-#include <geolib/datatypes.h>
+#include <geolib/datatypes.hpp>
 #include <opencv2/core/matx.hpp>
 #include <pcl/impl/point_types.hpp>
 #include <pcl/point_cloud.h>
@@ -13,9 +13,9 @@
 #include <sensor_msgs/msg/point_cloud2.hpp> // IWYU pragma: keep
 #include <string>
 
-#include "rgbd/image.h"
-#include "rgbd/ros/conversions.h"
-#include "rgbd/view.h"
+#include "rgbd/image.hpp"
+#include "rgbd/ros/conversions.hpp"
+#include "rgbd/view.hpp"
 
 namespace rgbd
 {

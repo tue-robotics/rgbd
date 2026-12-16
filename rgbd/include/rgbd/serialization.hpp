@@ -1,10 +1,10 @@
-#ifndef RGBD_SERIALIZATION_H_
-#define RGBD_SERIALIZATION_H_
+#ifndef RGBD_SERIALIZATION_HPP_
+#define RGBD_SERIALIZATION_HPP_
 
-#include <tue/serialization/input_archive.h>
-#include <tue/serialization/output_archive.h>
+#include <tue/serialization/input_archive.hpp>
+#include <tue/serialization/output_archive.hpp>
 
-#include "rgbd/image.h"
+#include "rgbd/image.hpp"
 
 namespace rgbd
 {
@@ -24,4 +24,4 @@ bool deserialize(tue::serialization::InputArchive& a, Image& image);
 
 } // namespace rgbd
 
-#endif // RGBD_SERIALIZATION_H_
+#endif // RGBD_SERIALIZATION_HPP_

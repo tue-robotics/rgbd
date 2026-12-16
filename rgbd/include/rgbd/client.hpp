@@ -2,15 +2,15 @@
  * This client listens to RGBD messages on a single topic or via shared memory, provides rgbd::Image.
  */
 
-#ifndef RGBD_CLIENT_H_
-#define RGBD_CLIENT_H_
+#ifndef RGBD_CLIENT_HPP_
+#define RGBD_CLIENT_HPP_
 
 #include <rclcpp/rclcpp.hpp>
 #include <std_msgs/msg/string.hpp>
 
-#include "rgbd/client_rgbd.h"
-#include "rgbd/client_shm.h"
-#include "rgbd/types.h"
+#include "rgbd/client_rgbd.hpp"
+#include "rgbd/client_shm.hpp"
+#include "rgbd/types.hpp"
 
 #include <cstdint>
 #include <memory>
@@ -106,4 +106,4 @@ protected:
 
 } // namespace rgbd
 
-#endif // RGBD_CLIENT_H_
+#endif // RGBD_CLIENT_HPP_

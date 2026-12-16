@@ -29,7 +29,7 @@ find_package(tf2 REQUIRED)
 find_package(tue_serialization REQUIRED)
 
 # to show header files in Qt Creator
-file(GLOB_RECURSE HEADER_FILES include/*.h)
+file(GLOB_RECURSE HEADER_FILES include/*.hpp)
 
 add_library(${PROJECT_NAME} SHARED
   ${HEADER_FILES}
@@ -135,10 +135,10 @@ add_executable(viewer tools/viewer.cpp)
 target_link_libraries(viewer ${PROJECT_NAME} ${OpenCV_LIBRARIES})
 
 # Manual tests
-add_library(test_utils OBJECT test/test_utils.h)
+add_library(test_utils OBJECT test/test_utils.hpp)
 target_link_libraries(test_utils ${PROJECT_NAME} ${OpenCV_LIBRARIES})
 
-add_library(test_server_templ OBJECT test/test_server_templ.h)
+add_library(test_server_templ OBJECT test/test_server_templ.hpp)
 target_link_libraries(test_server_templ ${PROJECT_NAME} ${OpenCV_LIBRARIES})
 
 add_executable(${PROJECT_NAME}_test_server test/test_server.cpp)
@@ -153,7 +153,7 @@ target_link_libraries(${PROJECT_NAME}_test_server_shm $<TARGET_OBJECTS:test_serv
 add_executable(${PROJECT_NAME}_test_server_ros test/test_server_ros.cpp)
 target_link_libraries(${PROJECT_NAME}_test_server_ros $<TARGET_OBJECTS:test_server_templ> ${PROJECT_NAME})
 
-add_library(test_client_templ OBJECT test/test_client_templ.h)
+add_library(test_client_templ OBJECT test/test_client_templ.hpp)
 target_link_libraries(test_client_templ ${PROJECT_NAME} ${OpenCV_LIBRARIES})
 
 add_executable(${PROJECT_NAME}_test_client test/test_client.cpp)

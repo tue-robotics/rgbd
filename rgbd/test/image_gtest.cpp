@@ -1,10 +1,10 @@
-#include "test_utils.h"
+#include "test_utils.hpp"
 
 #include <gtest/gtest.h>
 
 #include <opencv2/core/mat.hpp>
 
-#include <rgbd/image.h>
+#include <rgbd/image.hpp>
 
 #include <sensor_msgs/msg/camera_info.hpp>
 

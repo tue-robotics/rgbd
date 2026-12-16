@@ -1,8 +1,8 @@
-#include "rgbd/client_rgbd.h"
+#include "rgbd/client_rgbd.hpp"
 
-#include "rgbd/image.h"
-#include "rgbd/ros/conversions.h"
-#include "rgbd/types.h"
+#include "rgbd/image.hpp"
+#include "rgbd/ros/conversions.hpp"
+#include "rgbd/types.hpp"
 #include <rclcpp/callback_group.hpp>
 #include <rclcpp/node.hpp>
 #include <rgbd_interfaces/msg/detail/rgbd__struct.hpp>

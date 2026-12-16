@@ -1,7 +1,7 @@
-#include "rgbd/client.h"
+#include "rgbd/client.hpp"
 
-#include "rgbd/types.h"
-#include "rgbd/utility.h"
+#include "rgbd/types.hpp"
+#include "rgbd/utility.hpp"
 #include <mutex>
 #include <rcl/time.h>
 #include <rclcpp/callback_group.hpp>

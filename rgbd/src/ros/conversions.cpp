@@ -1,4 +1,4 @@
-#include "rgbd/ros/conversions.h"
+#include "rgbd/ros/conversions.hpp"
 
 #include <algorithm>
 #include <boost/iostreams/categories.hpp>
@@ -17,7 +17,7 @@
 #include <rgbd_interfaces/msg/detail/rgbd__struct.hpp>
 #include <sensor_msgs/msg/detail/camera_info__struct.hpp>
 #include <sensor_msgs/msg/detail/image__struct.hpp>
-#include <tue/serialization/input_archive.h>
+#include <tue/serialization/input_archive.hpp>
 
 #if __has_include(<image_geometry/pinhole_camera_model.hpp>)
 #include <image_geometry/pinhole_camera_model.hpp> // IWYU pragma: keep
@@ -31,20 +31,20 @@
 #include <cv_bridge/cv_bridge.h>
 #endif
 
-#include <geolib/ros/msg_conversions.h>
-#include <geolib/sensors/DepthCamera.h>
+#include <geolib/ros/msg_conversions.hpp>
+#include <geolib/sensors/DepthCamera.hpp>
 
 #include <opencv2/core/core.hpp>
 #include <opencv2/imgcodecs.hpp>
 
 #include <sensor_msgs/distortion_models.hpp>
 
-#include <tue/serialization/conversions.h>
+#include <tue/serialization/conversions.hpp>
 
 #include <sstream>
 #include <vector>
 
-#include "rgbd/serialization.h"
+#include "rgbd/serialization.hpp"
 
 namespace rgbd
 {

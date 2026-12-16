@@ -1,5 +1,5 @@
-#ifndef RGBD_UTILITY_H_
-#define RGBD_UTILITY_H_
+#ifndef RGBD_UTILITY_HPP_
+#define RGBD_UTILITY_HPP_
 
 #include <string>
 
@@ -14,4 +14,4 @@ std::string getHostname();
 
 } // namespace rgbd
 
-#endif // RGBD_UTILITY_H_
+#endif // RGBD_UTILITY_HPP_

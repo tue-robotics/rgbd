@@ -1,10 +1,10 @@
-#ifndef RGBD_ROS_TO_RGBD_COMPONENT_H_
-#define RGBD_ROS_TO_RGBD_COMPONENT_H_
+#ifndef RGBD_ROS_TO_RGBD_COMPONENT_HPP_
+#define RGBD_ROS_TO_RGBD_COMPONENT_HPP_
 
 #include <rclcpp/rclcpp.hpp>
 
-#include "rgbd/client_ros.h"
-#include "rgbd/server.h"
+#include "rgbd/client_ros.hpp"
+#include "rgbd/server.hpp"
 
 #include <memory>
 #include <string>
@@ -38,4 +38,4 @@ private:
 
 } // namespace rgbd
 
-#endif // RGBD_ROS_TO_RGBD_COMPONENT_H_
+#endif // RGBD_ROS_TO_RGBD_COMPONENT_HPP_

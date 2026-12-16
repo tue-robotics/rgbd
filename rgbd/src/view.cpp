@@ -1,5 +1,5 @@
-#include "rgbd/view.h"
-#include "rgbd/image.h"
+#include "rgbd/view.hpp"
+#include "rgbd/image.hpp"
 
 #if __has_include(<image_geometry/pinhole_camera_model.hpp>)
 #include <image_geometry/pinhole_camera_model.hpp> // IWYU pragma: keep

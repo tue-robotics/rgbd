@@ -1,4 +1,4 @@
-#include "rgbd/utility.h"
+#include "rgbd/utility.hpp"
 
 #include <bits/posix1_lim.h>
 #include <rclcpp/logger.hpp>

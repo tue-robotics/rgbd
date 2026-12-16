@@ -1,5 +1,5 @@
-#include "rgbd/client.h"
-#include "rgbd/image.h"
+#include "rgbd/client.hpp"
+#include "rgbd/image.hpp"
 
 // Writing video files
 #include <iostream>

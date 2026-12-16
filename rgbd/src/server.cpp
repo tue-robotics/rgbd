@@ -1,8 +1,8 @@
-#include "rgbd/server.h"
+#include "rgbd/server.hpp"
 
-#include "rgbd/image.h"
-#include "rgbd/server_shm.h"
-#include "rgbd/utility.h"
+#include "rgbd/image.hpp"
+#include "rgbd/server_shm.hpp"
+#include "rgbd/utility.hpp"
 #include <memory>
 #include <rclcpp/node.hpp>
 #include <string>

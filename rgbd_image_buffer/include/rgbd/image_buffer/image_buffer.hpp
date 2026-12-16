@@ -1,11 +1,11 @@
-#ifndef RGBD_IMAGE_BUFFER_IMAGE_BUFFER_H_
-#define RGBD_IMAGE_BUFFER_IMAGE_BUFFER_H_
+#ifndef RGBD_IMAGE_BUFFER_IMAGE_BUFFER_HPP_
+#define RGBD_IMAGE_BUFFER_IMAGE_BUFFER_HPP_
 
-#include <geolib/datatypes.h>
+#include <geolib/datatypes.hpp>
 
 #include <rclcpp/rclcpp.hpp>
 
-#include <rgbd/types.h>
+#include <rgbd/types.hpp>
 
 #if __has_include(<tf2_ros/buffer.hpp>)
 #include <tf2_ros/buffer.hpp> // IWYU pragma: keep
@@ -66,4 +66,4 @@ private:
 
 } // namespace rgbd
 
-#endif // RGBD_IMAGE_BUFFER_IMAGE_BUFFER_H_
+#endif // RGBD_IMAGE_BUFFER_IMAGE_BUFFER_HPP_
