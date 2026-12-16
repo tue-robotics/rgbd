@@ -1,9 +1,9 @@
-#include "rgbd/client_shm.h"
+#include "rgbd/client_shm.hpp"
 #include <algorithm>
 
-#include "rgbd/image.h"
-#include "rgbd/image_header.h"
-#include "rgbd/types.h"
+#include "rgbd/image.hpp"
+#include "rgbd/image_header.hpp"
+#include "rgbd/types.hpp"
 
 #include <boost/interprocess/creation_tags.hpp>
 #include <boost/interprocess/detail/os_file_functions.hpp>

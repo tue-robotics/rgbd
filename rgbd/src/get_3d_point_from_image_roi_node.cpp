@@ -1,10 +1,10 @@
-#include "rgbd/image.h"
+#include "rgbd/image.hpp"
 #include <algorithm>
 #include <boost/circular_buffer.hpp> // IWYU pragma: keep
 #include <cmath>
 #include <cstdint>
-#include <geolib/math_types.h>
-#include <geolib/ros/msg_conversions.h>
+#include <geolib/math_types.hpp>
+#include <geolib/ros/msg_conversions.hpp>
 
 #include <geometry_msgs/msg/detail/point_stamped__struct.hpp>
 #include <opencv2/core/mat.hpp>
@@ -16,8 +16,8 @@
 #include <rclcpp/qos.hpp>
 #include <rclcpp/rate.hpp>
 #include <rclcpp/utilities.hpp>
-#include <rgbd/client.h>
-#include <rgbd/view.h>
+#include <rgbd/client.hpp>
+#include <rgbd/view.hpp>
 
 #include <rgbd_interfaces/srv/project2_d_to3_d.hpp> // IWYU pragma: keep
 

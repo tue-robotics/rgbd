@@ -2,8 +2,8 @@
 #include <opencv2/core/hal/interface.h>
 #include <opencv2/core/matx.hpp>
 #include <pcl/point_cloud.h>
-#include <rgbd/image.h>
-#include <rgbd/serialization.h>
+#include <rgbd/image.hpp>
+#include <rgbd/serialization.hpp>
 
 #include <fstream>
 #include <iostream>

@@ -1,6 +1,6 @@
-#include <rgbd/image.h>
-#include <rgbd/serialization.h>
-#include <rgbd/view.h>
+#include <rgbd/image.hpp>
+#include <rgbd/serialization.hpp>
+#include <rgbd/view.hpp>
 
 #include <fstream>
 

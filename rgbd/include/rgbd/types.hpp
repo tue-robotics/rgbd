@@ -1,5 +1,5 @@
-#ifndef RGBD_TYPES_H_
-#define RGBD_TYPES_H_
+#ifndef RGBD_TYPES_HPP_
+#define RGBD_TYPES_HPP_
 
 #include <memory>
 
@@ -12,4 +12,4 @@ using ImageConstPtr = std::shared_ptr<const Image>;
 
 } // namespace rgbd
 
-#endif // RGBD_TYPES_H_
+#endif // RGBD_TYPES_HPP_

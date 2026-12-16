@@ -1,11 +1,11 @@
-#include "test_utils.h"
+#include "test_utils.hpp"
 
 #include <gtest/gtest.h>
 
 #include <boost/interprocess/shared_memory_object.hpp>
 
-#include <rgbd/image.h>
-#include <rgbd/server_shm.h>
+#include <rgbd/image.hpp>
+#include <rgbd/server_shm.hpp>
 
 #include <ros/duration.h>
 #include <ros/init.h>

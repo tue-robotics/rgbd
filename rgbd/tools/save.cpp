@@ -1,6 +1,6 @@
-#include "rgbd/client.h"
-#include "rgbd/image.h"
-#include "rgbd/serialization.h"
+#include "rgbd/client.hpp"
+#include "rgbd/image.hpp"
+#include "rgbd/serialization.hpp"
 
 #include <cmath>
 #include <cstdint>

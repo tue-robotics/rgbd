@@ -1,5 +1,5 @@
-#include "rgbd/server_ros.h"
-#include "test_server_templ.h"
+#include "rgbd/server_ros.hpp"
+#include "test_server_templ.hpp"
 
 class TestServerROS : public rgbd::ServerROS
 {

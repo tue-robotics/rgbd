@@ -1,9 +1,9 @@
-#ifndef RGBD_TEST_UTILS_H_
-#define RGBD_TEST_UTILS_H_
+#ifndef RGBD_TEST_UTILS_HPP_
+#define RGBD_TEST_UTILS_HPP_
 
 #include <opencv2/core.hpp>
 
-#include <rgbd/image.h>
+#include <rgbd/image.hpp>
 
 #if __has_include(<image_geometry/pinhole_camera_model.hpp>)
 #include <image_geometry/pinhole_camera_model.hpp>
@@ -63,4 +63,4 @@ rgbd::Image generateRandomImage()
 
 } // namespace rgbd
 
-#endif // RGBD_TEST_UTILS_H_
+#endif // RGBD_TEST_UTILS_HPP_

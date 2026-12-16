@@ -1,14 +1,14 @@
-#include "rgbd/image_buffer/image_buffer.h"
+#include "rgbd/image_buffer/image_buffer.hpp"
 
-#include <geolib/datatypes.h>
-#include <geolib/ros/msg_conversions.h>
+#include <geolib/datatypes.hpp>
+#include <geolib/ros/msg_conversions.hpp>
 
 #include <geometry_msgs/msg/transform_stamped.hpp>
 
-#include <rgbd/client.h>
-#include <rgbd/types.h>
+#include <rgbd/client.hpp>
+#include <rgbd/types.hpp>
 
-#include <rgbd/image.h> // IWYU pragma: keep
+#include <rgbd/image.hpp> // IWYU pragma: keep
 
 #include <rclcpp/duration.hpp>
 #include <rclcpp/logger.hpp>

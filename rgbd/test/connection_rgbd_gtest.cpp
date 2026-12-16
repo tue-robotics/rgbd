@@ -1,10 +1,10 @@
-#include "test_utils.h"
+#include "test_utils.hpp"
 
 #include <gtest/gtest.h>
 
-#include <rgbd/client_rgbd.h>
-#include <rgbd/image.h>
-#include <rgbd/server_rgbd.h>
+#include <rgbd/client_rgbd.hpp>
+#include <rgbd/image.hpp>
+#include <rgbd/server_rgbd.hpp>
 
 #include <ros/init.h>
 #include <ros/node_handle.h>

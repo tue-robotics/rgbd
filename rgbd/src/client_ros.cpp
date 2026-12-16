@@ -1,6 +1,6 @@
-#include "rgbd/client_ros.h"
-#include "rgbd/image.h"
-#include "rgbd/types.h"
+#include "rgbd/client_ros.hpp"
+#include "rgbd/image.hpp"
+#include "rgbd/types.hpp"
 #include <cstdint>
 #include <functional>
 #include <memory>

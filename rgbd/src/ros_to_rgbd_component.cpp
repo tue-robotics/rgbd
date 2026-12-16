@@ -1,8 +1,8 @@
-#include "rgbd/ros_to_rgbd_component.h"
-#include "rgbd/client_ros.h"
-#include "rgbd/image.h"
-#include "rgbd/server.h"
-#include "rgbd/types.h"
+#include "rgbd/ros_to_rgbd_component.hpp"
+#include "rgbd/client_ros.hpp"
+#include "rgbd/image.hpp"
+#include "rgbd/server.hpp"
+#include "rgbd/types.hpp"
 
 #include <memory>
 #include <rcl_interfaces/msg/detail/floating_point_range__struct.hpp>

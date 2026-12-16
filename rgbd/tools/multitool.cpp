@@ -1,9 +1,9 @@
-#include "rgbd/client.h"
-#include "rgbd/types.h"
-#include "rgbd/view.h"
+#include "rgbd/client.hpp"
+#include "rgbd/types.hpp"
+#include "rgbd/view.hpp"
 
 #include <algorithm>
-#include <geolib/datatypes.h>
+#include <geolib/datatypes.hpp>
 #include <iostream>
 #include <memory>
 #include <opencv2/core/hal/interface.h>

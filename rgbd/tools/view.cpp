@@ -1,8 +1,8 @@
 #include <iostream>
 #include <opencv2/highgui.hpp>
 #include <ostream>
-#include <rgbd/image.h>
-#include <rgbd/serialization.h>
+#include <rgbd/image.hpp>
+#include <rgbd/serialization.hpp>
 
 #include <fstream>
 

@@ -1,4 +1,4 @@
-#include "rgbd/server_rgbd.h"
+#include "rgbd/server_rgbd.hpp"
 
 #include <boost/iostreams/categories.hpp>
 #include <boost/iostreams/copy.hpp>
@@ -19,13 +19,13 @@
 #include <rgbd_interfaces/msg/detail/rgbd__struct.hpp>
 #include <rgbd_interfaces/srv/detail/get_rgbd__struct.hpp>
 #include <string>
-#include <tue/serialization/conversions.h>
+#include <tue/serialization/conversions.hpp>
 
 #include <sstream>
-#include <tue/serialization/output_archive.h>
+#include <tue/serialization/output_archive.hpp>
 
-#include "rgbd/image.h"
-#include "rgbd/serialization.h"
+#include "rgbd/image.hpp"
+#include "rgbd/serialization.hpp"
 
 namespace rgbd
 {

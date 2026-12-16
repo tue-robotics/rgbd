@@ -1,7 +1,7 @@
-#ifndef RGBD_IMAGE_H_
-#define RGBD_IMAGE_H_
+#ifndef RGBD_IMAGE_HPP_
+#define RGBD_IMAGE_HPP_
 
-#include "rgbd/types.h"
+#include "rgbd/types.hpp"
 
 #include <cstdint>
 #include <opencv2/core.hpp>
@@ -118,4 +118,4 @@ protected:
 
 } // namespace rgbd
 
-#endif // RGBD_IMAGE_H_
+#endif // RGBD_IMAGE_HPP_

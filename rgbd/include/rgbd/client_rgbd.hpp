@@ -2,14 +2,14 @@
  * This client listens to RGBD messages on a single topic directing rgbd::Image.
  */
 
-#ifndef RGBD_CLIENT_RGBD_H_
-#define RGBD_CLIENT_RGBD_H_
+#ifndef RGBD_CLIENT_RGBD_HPP_
+#define RGBD_CLIENT_RGBD_HPP_
 
 #include <rclcpp/rclcpp.hpp>
 
 #include <rgbd_interfaces/msg/rgbd.hpp>
 
-#include "rgbd/types.h"
+#include "rgbd/types.hpp"
 
 namespace rgbd
 {
@@ -87,4 +87,4 @@ protected:
 
 } // namespace rgbd
 
-#endif // RGBD_CLIENT_RGBD_H_
+#endif // RGBD_CLIENT_RGBD_HPP_

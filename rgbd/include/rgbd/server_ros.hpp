@@ -1,5 +1,5 @@
-#ifndef RGBD_SERVER_ROS_H_
-#define RGBD_SERVER_ROS_H_
+#ifndef RGBD_SERVER_ROS_HPP_
+#define RGBD_SERVER_ROS_HPP_
 
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/camera_info.hpp>
@@ -9,7 +9,7 @@
 #include <pcl/point_cloud.h>
 #include <pcl/point_types.h>
 
-#include "rgbd/types.h"
+#include "rgbd/types.hpp"
 
 #include <memory>
 
@@ -58,4 +58,4 @@ protected:
 
 } // namespace rgbd
 
-#endif // RGBD_SERVER_ROS_H_
+#endif // RGBD_SERVER_ROS_HPP_

@@ -1,12 +1,12 @@
-#ifndef RGBD_ROS_CONVERSIONS_H_
-#define RGBD_ROS_CONVERSIONS_H_
+#ifndef RGBD_ROS_CONVERSIONS_HPP_
+#define RGBD_ROS_CONVERSIONS_HPP_
 
 #include <rgbd_interfaces/msg/rgbd.hpp>
 
 #include <sensor_msgs/msg/camera_info.hpp>
 #include <sensor_msgs/msg/image.hpp>
 
-#include "rgbd/image.h"
+#include "rgbd/image.hpp"
 
 namespace cv { class Mat; }
 namespace geo { class DepthCamera; }
@@ -25,4 +25,4 @@ bool convert(const rgbd_interfaces::msg::RGBD::ConstSharedPtr& msg, rgbd::Image*
 
 } // namespace rgbd
 
-#endif // RGBD_ROS_CONVERSIONS_H_
+#endif // RGBD_ROS_CONVERSIONS_HPP_

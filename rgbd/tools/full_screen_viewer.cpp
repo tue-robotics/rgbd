@@ -1,5 +1,5 @@
-#include "rgbd/client.h"
-#include "rgbd/image.h"
+#include "rgbd/client.hpp"
+#include "rgbd/image.hpp"
 #include <opencv2/core/mat.hpp>
 #include <opencv2/highgui.hpp>
 #include <opencv2/highgui/highgui.hpp>

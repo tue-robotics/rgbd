@@ -4,9 +4,9 @@
 #include <rclcpp/rate.hpp>
 #include <rclcpp/utilities.hpp>
 
-#include "rgbd/client.h"
-#include "rgbd/image.h"
-#include "rgbd/server_ros.h"
+#include "rgbd/client.hpp"
+#include "rgbd/image.hpp"
+#include "rgbd/server_ros.hpp"
 
 #include <iostream>
 #include <string>

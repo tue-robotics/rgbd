@@ -1,5 +1,5 @@
-#ifndef TEST_SERVER_TEMPL_H_
-#define TEST_SERVER_TEMPL_H_
+#ifndef TEST_SERVER_TEMPL_HPP_
+#define TEST_SERVER_TEMPL_HPP_
 
 #if __has_include(<image_geometry/pinhole_camera_model.hpp>)
 #include <image_geometry/pinhole_camera_model.hpp>
@@ -7,7 +7,7 @@
 #include <image_geometry/pinhole_camera_model.h>
 #endif
 
-#include "rgbd/image.h"
+#include "rgbd/image.hpp"
 
 #include <memory>
 #include <rclcpp/rclcpp.hpp>
@@ -84,4 +84,4 @@ template <class T> int main_templ(int argc, char** argv)
 #undef RGBD_CAMERA_INFO_K
 #undef RGBD_CAMERA_INFO_P
 
-#endif // TEST_SERVER_TEMPL_H_
+#endif // TEST_SERVER_TEMPL_HPP_

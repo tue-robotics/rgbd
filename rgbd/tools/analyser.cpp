@@ -1,8 +1,8 @@
-#include "rgbd/client.h"
-#include "rgbd/image.h"
-#include "rgbd/view.h"
+#include "rgbd/client.hpp"
+#include "rgbd/image.hpp"
+#include "rgbd/view.hpp"
 
-#include <geolib/sensors/DepthCamera.h>
+#include <geolib/sensors/DepthCamera.hpp>
 #include <iostream>
 #include <memory>
 #include <opencv2/core/mat.hpp>

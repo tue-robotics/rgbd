@@ -1,5 +1,5 @@
-#include "rgbd/client_ros.h"
-#include "test_client_templ.h"
+#include "rgbd/client_ros.hpp"
+#include "test_client_templ.hpp"
 
 class TestClientROS : public rgbd::ClientROS
 {

@@ -1,15 +1,15 @@
-#include "test_utils.h"
+#include "test_utils.hpp"
 
 #include <gtest/gtest.h>
 
 #include <opencv2/core.hpp>
 #include <opencv2/imgcodecs.hpp>
 
-#include <rgbd/image.h>
-#include <rgbd/serialization.h>
+#include <rgbd/image.hpp>
+#include <rgbd/serialization.hpp>
 
-#include <tue/serialization/input_archive.h>
-#include <tue/serialization/output_archive.h>
+#include <tue/serialization/input_archive.hpp>
+#include <tue/serialization/output_archive.hpp>
 
 #include <sstream>
 

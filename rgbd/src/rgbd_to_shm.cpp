@@ -1,10 +1,10 @@
 #include <rclcpp/node.hpp>
 #include <rclcpp/rate.hpp>
 
-#include "rgbd/client_rgbd.h"
-#include "rgbd/server_shm.h"
-#include "rgbd/types.h"
-#include "rgbd/utility.h"
+#include "rgbd/client_rgbd.hpp"
+#include "rgbd/server_shm.hpp"
+#include "rgbd/types.hpp"
+#include "rgbd/utility.hpp"
 
 #include <memory>
 #include <rclcpp/utilities.hpp>

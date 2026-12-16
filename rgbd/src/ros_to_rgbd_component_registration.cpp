@@ -1,4 +1,4 @@
-#include "rgbd/ros_to_rgbd_component.h"
+#include "rgbd/ros_to_rgbd_component.hpp"
 
 #include <rclcpp_components/register_node_macro.hpp>
 
