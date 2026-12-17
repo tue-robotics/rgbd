@@ -11,6 +11,7 @@
 #include <opencv2/imgcodecs.hpp>
 
 #include <opencv2/imgproc.hpp>
+#include <rclcpp/callback_group.hpp>
 #include <rclcpp/logger.hpp>
 #include <rclcpp/logging.hpp>
 #include <rclcpp/node.hpp>
@@ -46,7 +47,7 @@ ServerRGBD::~ServerRGBD()
     }
     if (executor_)
     {
-        executor_->remove_node(node_);
+        executor_->remove_callback_group(cb_group_);
     }
 }
 
@@ -59,13 +60,18 @@ void ServerRGBD::initialize(const std::string& name,
     rgb_type_ = rgb_type;
     depth_type_ = depth_type;
 
+    // The service is handled in its own callback group by the service thread. Adding the whole node to that executor
+    // fails when the node is also spun elsewhere, e.g. as a component or by the ros_to_rgbd executable.
+    cb_group_ = node_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive, false);
     service_server_ = node_->create_service<rgbd_interfaces::srv::GetRGBD>(
         name,
         [this](const std::shared_ptr<rgbd_interfaces::srv::GetRGBD::Request>& req,
-               const std::shared_ptr<rgbd_interfaces::srv::GetRGBD::Response>& resp) { serviceCallback(req, resp); });
+               const std::shared_ptr<rgbd_interfaces::srv::GetRGBD::Response>& resp) { serviceCallback(req, resp); },
+        rclcpp::ServicesQoS(),
+        cb_group_);
 
     executor_ = std::make_unique<rclcpp::executors::SingleThreadedExecutor>();
-    executor_->add_node(node_);
+    executor_->add_callback_group(cb_group_, node_->get_node_base_interface());
     service_thread_ = std::thread(&ServerRGBD::serviceThreadFunc, this, service_freq);
 }
 

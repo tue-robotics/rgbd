@@ -93,10 +93,13 @@ target_link_libraries(ros_to_${PROJECT_NAME}_component
   rclcpp::rclcpp
   rclcpp_components::component
 )
-rclcpp_components_register_nodes(ros_to_${PROJECT_NAME}_component
+# The generated main of the executable isn't linted
+set(CMAKE_EXPORT_COMPILE_COMMANDS OFF)
+rclcpp_components_register_node(ros_to_${PROJECT_NAME}_component
   PLUGIN "rgbd::RosToRGBDComponent"
   EXECUTABLE ros_to_${PROJECT_NAME}
 )
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(${PROJECT_NAME}_to_shm src/rgbd_to_shm.cpp)
 target_link_libraries(${PROJECT_NAME}_to_shm ${PROJECT_NAME})
