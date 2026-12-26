@@ -13,6 +13,7 @@
 #include <tf2_ros/buffer.h> // IWYU pragma: keep
 #endif
 
+#include <atomic>
 #include <forward_list>
 #include <memory>
 #include <mutex>
@@ -58,7 +59,7 @@ private:
     std::pair<rgbd::ImageConstPtr, geo::Pose3D> recent_image_;
     std::mutex recent_image_mutex_;
     std::unique_ptr<std::thread> worker_thread_ptr_;
-    bool shutdown_;
+    std::atomic<bool> shutdown_;
 
     bool getMostRecentImageTF();
     void workerThreadFunc(float frequency = 20);
