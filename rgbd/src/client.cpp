@@ -41,7 +41,10 @@ bool Client::initialize(const std::string& server_name, float)
         deinitialize();
     }
 
-    cb_group_shm_hosts_ = node_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
+    // Spun by a private executor (the hosts thread). It must not be added automatically to the executor that spins
+    // the node (a component container, an executable's main): that executor could take it first, after which
+    // add_callback_group on the private executor throws.
+    cb_group_shm_hosts_ = node_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive, false);
     auto sub_options = rclcpp::SubscriptionOptions();
     sub_options.callback_group = cb_group_shm_hosts_;
 

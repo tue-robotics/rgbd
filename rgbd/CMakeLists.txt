@@ -263,6 +263,9 @@ if(BUILD_TESTING)
     ${OpenCV_LIBRARIES}
   )
 
+  ament_add_gtest(callback_group_gtest test/callback_group_gtest.cpp)
+  target_link_libraries(callback_group_gtest ${PROJECT_NAME})
+
   ament_add_gtest(serialization_gtest test/serialization_gtest.cpp)
   target_link_libraries(serialization_gtest
     $<TARGET_OBJECTS:test_utils>
