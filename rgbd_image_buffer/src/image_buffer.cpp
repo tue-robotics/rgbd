@@ -39,11 +39,41 @@
 #include <cstdint>
 #include <memory>
 #include <mutex>
+#include <stdexcept>
 #include <string>
 #include <sys/types.h>
 
 namespace rgbd
 {
+
+namespace
+{
+
+/**
+ * @brief Sleep for the rest of the cycle, unless ROS is shut down
+ * @param rate Rate to sleep with
+ * @return false if ROS is shut down, which can happen between checking rclcpp::ok() and calling this function
+ * @throws std::runtime_error from Rate::sleep while ROS is still running
+ */
+bool sleepUnlessShutdown(rclcpp::Rate& rate)
+{
+    try
+    {
+        rate.sleep();
+    }
+    catch (const std::runtime_error&)
+    {
+        // Rate::sleep throws when the context is shut down: "context cannot be slept with because it's invalid"
+        if (rclcpp::ok())
+        {
+            throw;
+        }
+        return false;
+    }
+    return rclcpp::ok();
+}
+
+} // namespace
 
 ImageBuffer::ImageBuffer(const rclcpp::Node::SharedPtr& node) :
     node_(node ? node : rclcpp::Node::make_shared("rgbd_image_buffer")), rgbd_client_(nullptr),
@@ -106,7 +136,16 @@ bool ImageBuffer::waitForRecentImage(rgbd::ImageConstPtr& image,
             RCLCPP_ERROR(rclcpp::get_logger("image_buffer"), "[IMAGE_BUFFER] timeout waiting for rgbd image");
             return false;
         }
-        r.sleep();
+        if (!sleepUnlessShutdown(r))
+        {
+            break;
+        }
+    }
+
+    if (!rgbd_image)
+    {
+        // ROS was shut down before an image arrived
+        return false;
     }
 
     const rclcpp::Time image_stamp = rclcpp::Time(static_cast<int64_t>(rgbd_image->getTimestamp() * 1e9));
@@ -244,10 +283,13 @@ bool ImageBuffer::getMostRecentImageTF()
 void ImageBuffer::workerThreadFunc(float frequency)
 {
     rclcpp::Rate r(frequency);
-    while (!shutdown_)
+    while (!shutdown_ && rclcpp::ok())
     {
         getMostRecentImageTF();
-        r.sleep();
+        if (!sleepUnlessShutdown(r))
+        {
+            break;
+        }
     }
 }
 

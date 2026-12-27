@@ -21,7 +21,10 @@ ClientRGBD::~ClientRGBD() = default;
 
 bool ClientRGBD::initialize(const std::string& server_name)
 {
-    cb_group_image_ = node_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
+    // Spun by a private executor (in nextImage). It must not be added automatically to the executor that spins
+    // the node (a component container, an executable's main): that executor could take it first, after which
+    // add_callback_group on the private executor throws.
+    cb_group_image_ = node_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive, false);
     auto sub_options = rclcpp::SubscriptionOptions();
     sub_options.callback_group = cb_group_image_;
     sub_image_ = node_->create_subscription<rgbd_interfaces::msg::RGBD>(

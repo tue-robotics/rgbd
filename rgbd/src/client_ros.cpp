@@ -82,7 +82,10 @@ bool ClientROS::initialize(const std::string& rgb_image_topic,
                            const std::string& depth_image_topic,
                            const std::string& cam_info_topic)
 {
-    cb_group_ = node_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
+    // Spun by a private executor (in nextImage). It must not be added automatically to the executor that spins
+    // the node (a component container, an executable's main): that executor could take it first, after which
+    // add_callback_group on the private executor throws.
+    cb_group_ = node_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive, false);
     auto sub_options = rclcpp::SubscriptionOptions();
     sub_options.callback_group = cb_group_;
     sub_cam_info_ = node_->create_subscription<sensor_msgs::msg::CameraInfo>(

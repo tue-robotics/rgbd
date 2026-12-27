@@ -58,6 +58,7 @@ install(
 if(BUILD_TESTING)
   find_package(tue_lint_config REQUIRED)
   find_package(ament_cmake_clang_format REQUIRED)
+  find_package(ament_cmake_gtest REQUIRED)
   find_package(ament_cmake_clang_tidy REQUIRED)
   find_package(ament_cmake_lint_cmake REQUIRED)
   find_package(ament_cmake_xmllint REQUIRED)
@@ -86,6 +87,9 @@ if(BUILD_TESTING)
     +whitespace/tabs"
   )
   ament_xmllint(MAX_LINE_LENGTH 120)
+
+  ament_add_gtest(image_buffer_gtest test/image_buffer_gtest.cpp)
+  target_link_libraries(image_buffer_gtest ${PROJECT_NAME})
 endif()
 
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
