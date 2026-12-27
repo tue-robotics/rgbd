@@ -12,6 +12,7 @@
 #include "rgbd/client_shm.hpp"
 #include "rgbd/types.hpp"
 
+#include <atomic>
 #include <cstdint>
 #include <memory>
 #include <mutex>
@@ -95,13 +96,25 @@ protected:
     rclcpp::Time last_time_shm_server_online_;
 
     std::thread sub_hosts_thread_;
-    bool stop_sub_hosts_thread_{false};
+    std::atomic<bool> stop_sub_hosts_thread_{false};
 
     ClientImplMode client_impl_mode_{ClientImplMode::RGBD};
     std::mutex switch_impl_mutex_;
 
     void hostsCallback(const std_msgs::msg::String::ConstSharedPtr& msg);
+    /**
+     * @brief Body of the hosts thread: runs subHostsLoop until it stops; an exception caused by a ROS shutdown ends the
+     * thread quietly
+     * @param frequency Loop frequency [Hz]
+     */
     void subHostsThreadFunc(float frequency);
+
+    /**
+     * @brief Watch the SHM server's hosts topic and switch between ClientSHM and ClientRGBD, until ROS shuts down or
+     * deinitialize stops the thread
+     * @param frequency Loop frequency [Hz]
+     */
+    void subHostsLoop(float frequency);
 };
 
 } // namespace rgbd

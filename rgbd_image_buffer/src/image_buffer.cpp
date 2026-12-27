@@ -53,6 +53,7 @@ namespace
  * @brief Sleep for the rest of the cycle, unless ROS is shut down
  * @param rate Rate to sleep with
  * @return false if ROS is shut down, which can happen between checking rclcpp::ok() and calling this function
+ * @throws std::runtime_error from Rate::sleep while ROS is still running
  */
 bool sleepUnlessShutdown(rclcpp::Rate& rate)
 {
@@ -63,6 +64,10 @@ bool sleepUnlessShutdown(rclcpp::Rate& rate)
     catch (const std::runtime_error&)
     {
         // Rate::sleep throws when the context is shut down: "context cannot be slept with because it's invalid"
+        if (rclcpp::ok())
+        {
+            throw;
+        }
         return false;
     }
     return rclcpp::ok();
